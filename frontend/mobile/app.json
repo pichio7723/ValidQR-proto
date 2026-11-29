@@ -11,7 +11,9 @@
       "resizeMode": "contain",
       "backgroundColor": "#000000"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.pichirionix.validqr",
@@ -31,13 +33,12 @@
         "ACCESS_FINE_LOCATION",
         "ACCESS_COARSE_LOCATION",
         "CAMERA",
-        "INTERNET"
-      ],
-      "config": {
-        "googleMaps": {
-          "apiKey": ""
-        }
-      }
+        "INTERNET",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -53,8 +54,9 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "SE_REEMPLAZA_DESPUES_DE_eas_build_configure"
+        "projectId": "f45da161-b5a0-48ef-bc45-4f8ab1cb0a7c"
       }
-    }
+    },
+    "owner": "camilorr"
   }
 }
