@@ -61,7 +61,8 @@ def registrar_manual(
         aprendiz_id=datos.aprendiz_id,
         ficha_id=datos.ficha_id,
         sede_id=datos.sede_id,
-        es_tarde=datos.es_tarde
+        es_tarde=datos.es_tarde,
+        novedades=datos.novedades
     )
 
 

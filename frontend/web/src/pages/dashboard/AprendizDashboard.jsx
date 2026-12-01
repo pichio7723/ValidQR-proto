@@ -4,6 +4,7 @@ import { Html5Qrcode } from 'html5-qrcode';
 import { useNavigate } from 'react-router-dom';
 import api from '../../services/api';
 import { sileo } from 'sileo';
+import ThemeToggle from '../../components/ThemeToggle.jsx';
 import '../../styles/pages/dashboard/dashboard.css';
 import '../../styles/pages/dashboard/aprendiz.css';
 
@@ -151,12 +152,21 @@ export default function AprendizDashboard({ user }) {
     <div className="dashboard-container">
       
       {/* ✅ BOTÓN FLOTANTE DE CERRAR SESIÓN */}
-      <button
-        onClick={handleLogout}
+      <div
         style={{
           position: 'fixed',
           top: '1.5rem',
           right: '1.5rem',
+          zIndex: 1000,
+          display: 'flex',
+          alignItems: 'center',
+          gap: '0.75rem',
+        }}
+      >
+      <ThemeToggle />
+      <button
+        onClick={handleLogout}
+        style={{
           padding: '0.6rem 1.2rem',
           background: 'rgba(239, 68, 68, 0.15)',
           border: '1px solid rgba(239, 68, 68, 0.4)',
@@ -165,7 +175,6 @@ export default function AprendizDashboard({ user }) {
           cursor: 'pointer',
           fontWeight: '600',
           fontSize: '0.9rem',
-          zIndex: 1000,
           display: 'flex',
           alignItems: 'center',
           gap: '0.5rem',
@@ -182,6 +191,7 @@ export default function AprendizDashboard({ user }) {
       >
         <span>🚪</span> Cerrar Sesión
       </button>
+      </div>
 
       <main className="main-content" style={{ marginLeft: 0 }}>
         <div className="content-area">

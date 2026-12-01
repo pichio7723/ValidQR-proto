@@ -15,6 +15,7 @@ class Asistencia(Base):
     creacion = Column(DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
     tipo = Column(String, default='qr', nullable=False)  # 'qr' o 'manual'
     es_tarde = Column(Boolean, default=False, nullable=False)  # True si llegó tarde
+    novedades = Column(String, nullable=True)  # Observaciones del instructor
 
 
     aprendiz = relationship("Usuario", foreign_keys=[aprendiz_id])

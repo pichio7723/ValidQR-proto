@@ -7,6 +7,7 @@ import QRGenerator from '../../components/instructor/QRGenerator';
 import QRList from '../../components/instructor/QRList';
 import VerAsistencia from './VerAsistencia';
 import MisFichas from './MisFichas';
+import MisHorarios from './MisHorarios';
 import '../../styles/pages/dashboard/dashboard.css';
 import '../../styles/pages/dashboard/instructor.css';
 
@@ -62,7 +63,7 @@ export default function InstructorDashboard({ user }) {
             </div>
 
             <div style={{ display: activeTab === 'mis-horarios' ? 'block' : 'none' }}>
-              <PlaceholderSection title="Mis Horarios" description="Tus horarios de clase" user={user} />
+              <MisHorarios user={user} />
             </div>
           </div>
         </main>
@@ -120,15 +121,6 @@ function DashboardHome({ user }) {
           </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-function PlaceholderSection({ title, description, user }) {
-  return (
-    <div className="placeholder-section">
-      <h2>{title}</h2>
-      <p>{description}</p>
     </div>
   );
 }

@@ -1,3 +1,8 @@
+@import './styles/global.css';
+@import './styles/pages/Login.css';
+@import './styles/pages/dashboard/dashboard.css';
+@import './styles/theme.css';
+
 :root {
   --text: #6b6375;
   --text-h: #08060d;
@@ -134,13 +139,6 @@ code {
 }
 
 /* web/src/index.css */
-
-/* Importar estilos globales */
-@import './styles/global.css';
-
-/* Importar estilos de páginas */
-@import './styles/pages/login.css';
-@import './styles/pages/dashboard/dashboard.css';
 
 /* 
   Nota: Los dashboards específicos (admin, instructor, aprendiz)

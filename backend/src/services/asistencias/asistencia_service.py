@@ -48,7 +48,8 @@ def registrar_asistencia_manual_service(
     aprendiz_id: int, 
     ficha_id: int, 
     sede_id: int, 
-    es_tarde: bool = False
+    es_tarde: bool = False,
+    novedades: Optional[str] = None
 ):
     """
     Registra una asistencia manualmente por el instructor.
@@ -106,7 +107,8 @@ def registrar_asistencia_manual_service(
         sede_id=sede_id, 
         codigo_id=None,
         tipo='manual',
-        es_tarde=es_tarde
+        es_tarde=es_tarde,
+        novedades=novedades
     )
     
     return asistencia
@@ -133,6 +135,7 @@ def listar_asistencias_instructor_service(db: Session, instructor_id: int, ficha
             "codigo_id": asistencia.codigo_id,
             "tipo": asistencia.tipo,          # ✅ LÍNEA QUE FALTABA
             "es_tarde": asistencia.es_tarde,  # ✅ LÍNEA QUE FALTABA
+            "novedades": asistencia.novedades,
             "creacion": asistencia.creacion
         })
     
@@ -161,6 +164,7 @@ def exportar_asistencias_a_excel(db: Session, instructor_id: int, ficha_id: Opti
         'Sede': df['sede_nombre'],
         'Tipo': df['tipo'].apply(lambda x: 'Manual' if x == 'manual' else 'QR'),
         'Llegó Tarde': df['es_tarde'].apply(lambda x: 'Sí' if x else 'No'),
+        'Novedades': df['novedades'].fillna(''),
         'Fecha Registro': df['Fecha']
     })
     

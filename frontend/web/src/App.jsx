@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/authContext.jsx';
+import { ThemeProvider } from './context/ThemeContext.jsx';
 import { Toaster } from 'sileo';
 import Login from './pages/login';
 import Registro from './pages/Registro';
@@ -37,7 +38,7 @@ function ProtectedRoute({ children }) {
 
 function App() {
   return (
-    <>
+    <ThemeProvider>
       <Toaster 
         position="top-right"
         options={{
@@ -72,7 +73,7 @@ function App() {
           </Routes>
         </AuthProvider>
       </BrowserRouter>
-    </>
+    </ThemeProvider>
   );
 }
 

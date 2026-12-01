@@ -4,6 +4,7 @@ import { useAuth } from '../context/authContext.jsx';
 import { sileo } from 'sileo';
 import '../styles/pages/Login.css';
 import { Link } from 'react-router-dom';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -37,6 +38,7 @@ export default function Login() {
 
   return (
     <div className="login-container">
+      <ThemeToggle variant="floating" />
       {/* Efecto de blobs de fondo */}
       <div className="blob blob-1"></div>
       <div className="blob blob-2"></div>

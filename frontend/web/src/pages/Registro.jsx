@@ -4,6 +4,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import api from '../services/api';
 import { sileo } from 'sileo';
 import '../styles/pages/Login.css';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 
 export default function Registro() {
   const navigate = useNavigate();
@@ -65,6 +66,7 @@ export default function Registro() {
 
   return (
     <div className="login-container">
+      <ThemeToggle variant="floating" />
       <div className="blob blob-1"></div>
       <div className="blob blob-2"></div>
 

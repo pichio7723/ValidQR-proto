@@ -1,0 +1,112 @@
+/* ===== Tema claro ===== */
+
+/* Forzamos el tema oscuro aunque el SO prefiera claro */
+:root[data-theme="dark"] {
+  --bg: #09090b;
+  --text: #9ca3af;
+  --text-h: #f3f4f6;
+  --border: #2e303a;
+  --code-bg: #1f2028;
+}
+
+:root[data-theme="light"] {
+  --bg: #f4f5f7;
+  --text: #3f3f46;
+  --text-h: #09090b;
+  --border: #e5e7eb;
+  --code-bg: #f4f3ec;
+
+  /* Colores de fondo */
+  --bg-dark: #f4f5f7;
+  --bg-sidebar: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.85);
+  --bg-hover: rgba(0, 0, 0, 0.05);
+  --bg-input: rgba(0, 0, 0, 0.04);
+
+  /* Bordes */
+  --border-subtle: rgba(0, 0, 0, 0.1);
+  --border-focus: rgba(252, 0, 255, 0.45);
+
+  /* Textos */
+  --text-primary: #09090b;
+  --text-secondary: rgba(0, 0, 0, 0.62);
+  --text-muted: rgba(0, 0, 0, 0.45);
+
+  /* Sombras */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== Scrollbar ===== */
+:root[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+:root[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="light"] .sidebar-nav::-webkit-scrollbar-thumb,
+:root[data-theme="light"] .content-area::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+:root[data-theme="light"] .sidebar-nav::-webkit-scrollbar-thumb:hover,
+:root[data-theme="light"] .content-area::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* ===== Dashboard / Sidebar / Header ===== */
+:root[data-theme="light"] .logout-btn {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+:root[data-theme="light"] .logout-btn:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+:root[data-theme="light"] .search-input:focus,
+:root[data-theme="light"] .form-input:focus {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+:root[data-theme="light"] .form-input:hover {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.18);
+}
+
+:root[data-theme="light"] .list-item,
+:root[data-theme="light"] .qr-list-item {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+:root[data-theme="light"] .list-item:hover,
+:root[data-theme="light"] .qr-list-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+:root[data-theme="light"] .item-icon,
+:root[data-theme="light"] .item-type {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+:root[data-theme="light"] .item-actions:hover {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Login / Registro / ScanQR ===== */
+:root[data-theme="light"] .blob {
+  opacity: 0.18;
+}
+
+:root[data-theme="light"] .login-card {
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ===== Modal de formularios ===== */
+:root[data-theme="light"] .form-modal {
+  background: rgba(0, 0, 0, 0.4);
+}

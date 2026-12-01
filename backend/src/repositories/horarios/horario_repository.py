@@ -78,3 +78,42 @@ def obtener_por_instructor_y_ficha(db: Session, instructor_id: int, ficha_id: in
         Horario.instructor_id == instructor_id,
         Horario.ficha_id == ficha_id
     ).first()
+
+
+def listar_horarios_por_instructor(db: Session, instructor_id: int):
+    """
+    Devuelve todos los horarios asignados a un instructor con la información
+    de ficha, salón, sede, franja y trimestre ya resuelta.
+    """
+    from models.ficha import Ficha
+    from models.salon import Salon
+    from models.sede import Sede
+    from models.franjas_clase import FranjaClase
+    from models.trimestre import Trimestre
+
+    return db.query(
+        Horario.id,
+        Horario.dia_semana,
+        Horario.tematica,
+        Ficha.id.label("ficha_id"),
+        Ficha.numero_ficha,
+        Ficha.nombre_programa,
+        Salon.nombre.label("salon_nombre"),
+        Sede.nombre.label("sede_nombre"),
+        FranjaClase.hora_inicio,
+        FranjaClase.hora_fin,
+        FranjaClase.jornada,
+        Trimestre.nombre.label("trimestre_nombre"),
+    ).select_from(Horario).join(
+        Ficha, Horario.ficha_id == Ficha.id
+    ).join(
+        Salon, Horario.salon_id == Salon.id
+    ).join(
+        Sede, Salon.sede_id == Sede.id
+    ).join(
+        FranjaClase, Horario.franja_id == FranjaClase.id
+    ).join(
+        Trimestre, Horario.trimestre_id == Trimestre.id
+    ).filter(
+        Horario.instructor_id == instructor_id
+    ).all()

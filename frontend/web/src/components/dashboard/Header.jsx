@@ -1,5 +1,6 @@
 // web/src/components/dashboard/Header.jsx
 import { useState } from 'react';
+import ThemeToggle from '../ThemeToggle.jsx';
 import '../../styles/components/header.css';
 
 export default function Header({ user }) {
@@ -9,6 +10,7 @@ export default function Header({ user }) {
     <header className="top-header">
       
       <div className="header-actions">
+        <ThemeToggle />
         <button className="header-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />

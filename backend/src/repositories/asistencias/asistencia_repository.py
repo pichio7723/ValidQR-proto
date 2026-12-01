@@ -11,7 +11,8 @@ def crear_asistencia(
     sede_id: int, 
     codigo_id: str = None,
     tipo: str = 'qr',
-    es_tarde: bool = False
+    es_tarde: bool = False,
+    novedades: str = None
 ):
     """
     Crea un registro de asistencia.
@@ -24,6 +25,7 @@ def crear_asistencia(
         codigo_id: ID del código QR (opcional para registro manual)
         tipo: Tipo de registro ('qr' o 'manual')
         es_tarde: Si el aprendiz llegó tarde
+        novedades: Observaciones opcionales del instructor
     """
     asistencia = Asistencia(
         aprendiz_id=aprendiz_id,
@@ -31,7 +33,8 @@ def crear_asistencia(
         sede_id=sede_id,
         codigo_id=codigo_id,
         tipo=tipo,
-        es_tarde=es_tarde
+        es_tarde=es_tarde,
+        novedades=novedades
     )
     db.add(asistencia)
     db.commit()

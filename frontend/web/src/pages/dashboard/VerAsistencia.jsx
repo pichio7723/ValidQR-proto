@@ -12,11 +12,13 @@ export default function VerAsistencia({ user }) {
   const [mostrarModal, setMostrarModal] = useState(false);
   const [fichas, setFichas] = useState([]);
   const [aprendices, setAprendices] = useState([]);
+  const [sedes, setSedes] = useState([]);
   const [formData, setFormData] = useState({
     ficha_id: '',
     aprendiz_id: '',
     sede_id: '',
-    es_tarde: false
+    es_tarde: false,
+    novedades: ''
   });
 
   // ✅ Obtener funciones del contexto global
@@ -26,6 +28,7 @@ export default function VerAsistencia({ user }) {
   useEffect(() => {
     fetchAsistencias();
     fetchFichas();
+    fetchSedes();
   }, [refreshKey]);
 
   const fetchAsistencias = async () => {
@@ -49,21 +52,43 @@ export default function VerAsistencia({ user }) {
 
   const fetchFichas = async () => {
     try {
-      const response = await api.get('/fichas/instructor');
+      const timestamp = new Date().getTime();
+      const response = await api.get(`/fichas/instructor?t=${timestamp}`);
       setFichas(response.data);
     } catch (err) {
       console.error('Error al cargar fichas:', err);
     }
   };
 
+  const fetchSedes = async () => {
+    try {
+      const timestamp = new Date().getTime();
+      const response = await api.get(`/sedes/?t=${timestamp}`);
+      setSedes(response.data);
+    } catch (err) {
+      console.error('Error al cargar sedes:', err);
+      setSedes([]);
+    }
+  };
+
   const fetchAprendicesPorFicha = async (fichaId) => {
     try {
-      const response = await api.get(`/fichas/${fichaId}/aprendices`);
+      const timestamp = new Date().getTime();
+      const response = await api.get(`/fichas/${fichaId}/aprendices?t=${timestamp}`);
       setAprendices(response.data);
     } catch (err) {
       console.error('Error al cargar aprendices:', err);
       setAprendices([]);
     }
+  };
+
+  // ✅ Refresca los catálogos justo antes de abrir el formulario
+  const abrirModal = () => {
+    setMostrarModal(true);
+    setFormData({ ficha_id: '', aprendiz_id: '', sede_id: '', es_tarde: false, novedades: '' });
+    setAprendices([]);
+    fetchFichas();
+    fetchSedes();
   };
 
   const handleFichaChange = (e) => {
@@ -78,18 +103,25 @@ export default function VerAsistencia({ user }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!formData.sede_id) {
+      setMensaje('❌ Debes seleccionar una sede');
+      setTimeout(() => setMensaje(''), 4000);
+      return;
+    }
     
     try {
       await api.post('/asistencias/manual', {
         aprendiz_id: parseInt(formData.aprendiz_id),
         ficha_id: parseInt(formData.ficha_id),
         sede_id: parseInt(formData.sede_id),
-        es_tarde: formData.es_tarde
+        es_tarde: formData.es_tarde,
+        novedades: formData.novedades.trim() || null
       });
       
       setMensaje('✅ Asistencia registrada correctamente');
       setMostrarModal(false);
-      setFormData({ ficha_id: '', aprendiz_id: '', sede_id: '', es_tarde: false });
+      setFormData({ ficha_id: '', aprendiz_id: '', sede_id: '', es_tarde: false, novedades: '' });
       
       // ✅ Disparar la actualización global en lugar de llamar a fetchAsistencias directamente
       triggerRefresh();
@@ -206,7 +238,7 @@ export default function VerAsistencia({ user }) {
           </button>
 
           <button
-            onClick={() => setMostrarModal(true)}
+            onClick={abrirModal}
             style={{
               background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)',
               color: 'white',
@@ -249,6 +281,7 @@ export default function VerAsistencia({ user }) {
                   <th style={{ padding: '1rem', color: '#fc00ff' }}>Sede</th>
                   <th style={{ padding: '1rem', color: '#fc00ff' }}>Tipo</th>
                   <th style={{ padding: '1rem', color: '#fc00ff' }}>Tarde</th>
+                  <th style={{ padding: '1rem', color: '#fc00ff' }}>Novedades</th>
                   <th style={{ padding: '1rem', color: '#fc00ff' }}>Fecha y Hora</th>
                 </tr>
               </thead>
@@ -275,6 +308,9 @@ export default function VerAsistencia({ user }) {
                       ) : (
                         <span style={{ color: '#22c55e', fontWeight: 'bold' }}>✓ No</span>
                       )}
+                    </td>
+                    <td style={{ padding: '1rem', color: '#a1a1aa', fontSize: '0.9rem', maxWidth: '220px' }}>
+                      {asist.novedades || '-'}
                     </td>
                     <td style={{ padding: '1rem', color: '#a1a1aa', fontSize: '0.9rem' }}>
                       {formatearFecha(asist.creacion)}
@@ -307,31 +343,51 @@ export default function VerAsistencia({ user }) {
                 <select value={formData.aprendiz_id} onChange={(e) => setFormData({ ...formData, aprendiz_id: e.target.value })} required disabled={!formData.ficha_id} style={{ width: '100%', padding: '0.75rem', background: '#27272a', border: '1px solid #3f3f46', borderRadius: '8px', color: '#e4e4e7', fontSize: '1rem', opacity: !formData.ficha_id ? 0.5 : 1 }}>
                   <option value="">Seleccionar aprendiz...</option>
                   {aprendices.map((aprendiz) => (
-                    <option key={aprendiz.id} value={aprendiz.id}>{aprendiz.nombre} - {aprendiz.email}</option>
+                    <option key={aprendiz.id} value={aprendiz.id}>{aprendiz.nombre}</option>
                   ))}
                 </select>
               </div>
 
               <div style={{ marginBottom: '1rem' }}>
                 <label style={{ display: 'block', color: '#a1a1aa', marginBottom: '0.5rem' }}>Sede *</label>
-                <select value={formData.sede_id} onChange={(e) => setFormData({ ...formData, sede_id: e.target.value })} required style={{ width: '100%', padding: '0.75rem', background: '#27272a', border: '1px solid #3f3f46', borderRadius: '8px', color: '#e4e4e7', fontSize: '1rem' }}>
-                  <option value="">Seleccionar sede...</option>
-                  <option value="1">Sena CGMLTI</option>
-                  <option value="2">Calle52</option>
-                  <option value="3">MI CASA</option>
+                <select value={formData.sede_id} onChange={(e) => setFormData({ ...formData, sede_id: e.target.value })} required disabled={sedes.length === 0} style={{ width: '100%', padding: '0.75rem', background: '#27272a', border: '1px solid #3f3f46', borderRadius: '8px', color: '#e4e4e7', fontSize: '1rem', opacity: sedes.length === 0 ? 0.5 : 1 }}>
+                  <option value="">
+                    {sedes.length === 0 ? 'No hay sedes registradas' : 'Seleccionar sede...'}
+                  </option>
+                  {sedes.map((sede) => (
+                    <option key={sede.id} value={sede.id}>
+                      {sede.nombre}{sede.direccion ? ` — ${sede.direccion}` : ''}
+                    </option>
+                  ))}
                 </select>
+                {sedes.length === 0 && (
+                  <p style={{ color: '#f59e0b', fontSize: '0.8rem', marginTop: '0.4rem' }}>
+                    No hay sedes en la base de datos. Pide a un administrador que registre una antes de continuar.
+                  </p>
+                )}
               </div>
 
-              <div style={{ marginBottom: '1.5rem' }}>
+              <div style={{ marginBottom: '1rem' }}>
                 <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: '#e4e4e7', cursor: 'pointer' }}>
                   <input type="checkbox" checked={formData.es_tarde} onChange={(e) => setFormData({ ...formData, es_tarde: e.target.checked })} style={{ width: '20px', height: '20px', cursor: 'pointer', accentColor: '#f59e0b' }} />
                   <span style={{ fontSize: '1rem' }}>⏰ El aprendiz llegó tarde</span>
                 </label>
               </div>
 
+              <div style={{ marginBottom: '1.5rem' }}>
+                <label style={{ display: 'block', color: '#a1a1aa', marginBottom: '0.5rem' }}>Novedades (opcional)</label>
+                <textarea
+                  value={formData.novedades}
+                  onChange={(e) => setFormData({ ...formData, novedades: e.target.value })}
+                  placeholder="Escribe alguna observación sobre la asistencia..."
+                  rows={3}
+                  style={{ width: '100%', padding: '0.75rem', background: '#27272a', border: '1px solid #3f3f46', borderRadius: '8px', color: '#e4e4e7', fontSize: '1rem', resize: 'vertical', fontFamily: 'inherit' }}
+                />
+              </div>
+
               <div style={{ display: 'flex', gap: '1rem', justifyContent: 'flex-end' }}>
                 <button type="button" onClick={() => setMostrarModal(false)} style={{ background: '#3f3f46', color: '#e4e4e7', border: 'none', padding: '0.75rem 1.5rem', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Cancelar</button>
-                <button type="submit" style={{ background: 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)', color: 'white', border: 'none', padding: '0.75rem 1.5rem', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' }}>Registrar Asistencia</button>
+                <button type="submit" disabled={sedes.length === 0} style={{ background: sedes.length === 0 ? '#3f3f46' : 'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)', color: 'white', border: 'none', padding: '0.75rem 1.5rem', borderRadius: '8px', cursor: sedes.length === 0 ? 'not-allowed' : 'pointer', fontWeight: 'bold' }}>Registrar Asistencia</button>
               </div>
             </form>
           </div>

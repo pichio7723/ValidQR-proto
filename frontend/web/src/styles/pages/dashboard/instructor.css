@@ -331,6 +331,103 @@
   margin-top: 1rem;
 }
 
+/* ===== Mis Horarios ===== */
+.horarios-estado {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-secondary);
+}
+
+.horarios-error {
+  color: #ef4444;
+}
+
+.horarios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+.horario-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  transition: all var(--transition-base);
+}
+
+.horario-card:hover {
+  border-color: rgba(252, 0, 255, 0.25);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.horario-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.horario-dia {
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, rgba(252, 0, 255, 0.15), rgba(0, 219, 222, 0.15));
+  border: 1px solid rgba(252, 0, 255, 0.25);
+  color: var(--text-primary);
+}
+
+.horario-jornada {
+  color: var(--timber-cyan);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.horario-ficha {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem;
+}
+
+.horario-hora {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.horario-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.horario-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.horario-label {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.horario-value {
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: right;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 900px) {
   .qr-generator {

@@ -18,6 +18,7 @@ class AsistenciaManualCreate(BaseModel):
     ficha_id: int
     sede_id: int
     es_tarde: bool = False
+    novedades: Optional[str] = None
 
 class EscanearQR(BaseModel):
     codigo_id: str
@@ -29,6 +30,7 @@ class AsistenciaOut(AsistenciaBase):
     id: int
     tipo: str = 'qr'  #Nuevo campo
     es_tarde: bool = False  #Nuevo campo
+    novedades: Optional[str] = None
     creacion: datetime
 
     model_config = ConfigDict(from_attributes=True)
@@ -48,6 +50,7 @@ class AsistenciaDetalleOut(BaseModel):
     codigo_id: Optional[str] = None  # ✅ Ahora es opcional
     tipo: str = 'qr'  # ✅ Nuevo campo
     es_tarde: bool = False  # ✅ Nuevo campo
+    novedades: Optional[str] = None
     creacion: datetime
 
     model_config = ConfigDict(from_attributes=True)

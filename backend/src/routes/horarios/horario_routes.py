@@ -16,6 +16,7 @@ from schemas.horario import HorarioCreate, HorarioUpdate, HorarioOut
 from services.horarios.horario_service import (
     crear_horario_service, obtener_horario_service, listar_horarios_service,
     actualizar_horario_service, eliminar_horario_service,
+    listar_horarios_instructor_service,
 )
 
 router = APIRouter(prefix="/horarios", tags=["horarios"])
@@ -75,6 +76,17 @@ def obtener_clases_hoy(
 # ==============================================================================
 # ENDPOINTS EXISTENTES (CRUD)
 # ==============================================================================
+
+@router.get("/instructor")
+def listar_horarios_instructor(
+    db: Session = Depends(get_db),
+    usuario_actual: Usuario = Depends(requerir_rol(Rol.INSTRUCTOR))
+):
+    """
+    Devuelve todos los horarios asignados al instructor autenticado.
+    """
+    return listar_horarios_instructor_service(db, usuario_actual.id)
+
 
 @router.post("/", response_model=HorarioOut)
 def crear(datos: HorarioCreate, db: Session = Depends(get_db), usuario_actual: Usuario = Depends(requerir_rol(Rol.ADMIN))):
